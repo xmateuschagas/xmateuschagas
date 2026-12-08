@@ -1,54 +1,70 @@
-# Mateus Chagas | Engenheiro de Software
+# Mateus Chagas
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Conectar-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mateusbchagas) [![Email](https://img.shields.io/badge/Email-mateuschagas%40id.uff.br-EA4335?logo=gmail&logoColor=white)](mailto:mateuschagas@id.uff.br)
+**Engenheiro de Software · CREA-RJ ativo · Fundador da [MicrotecON](https://www.microtecon.com.br) · AWS Certified Cloud Practitioner**
 
-## Sobre mim
+Trabalhei por mais de dez anos com infraestrutura de TI, redes e gestão de projetos. Hoje desenvolvo sistemas de autoatendimento e integro pagamentos, equipamentos e serviços de software.
 
-Engenheiro de Software e fundador da **MicrotecON Sistemas Inteligentes**. Projeto e coloco em produção sistemas comerciais completos: aplicação embarcada, backend em nuvem, integração de pagamentos e painel administrativo, do levantamento de requisitos com o cliente até a operação em campo.
+## Escolha uma missão
 
-Meu produto principal, o **PeguePagON**, é um PDV autônomo offline-first que roda em produção sem atendente, com pagamento integrado, balança, impressora térmica e monitoramento remoto.
+| Situação | Projeto | Estado |
+| --- | --- | --- |
+| **01** A confirmação do pagamento chegou duas vezes | [PeguePagON](#peguepagon) | Em produção |
+| **02** Uma loja inteira parou de vender | [InboxON](#inboxon) | Demonstração |
+| **03** O morador tem um problema na rua e precisa saber se foi atendido | [Fala Aí](#fala-aí) | Protótipo em equipe |
 
-Antes do software, foram mais de dez anos em infraestrutura de TI, redes e gestão de projetos. Essa bagagem define como eu trabalho: diagnóstico pela causa raiz, decisão baseada em evidência e entrega previsível.
+### PeguePagON
 
-## Stack principal
+**O desafio.** A confirmação do pagamento chegou duas vezes. Quantas vendas devem ser registradas?
 
-[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)](https://react.dev)
-[![Node.js](https://img.shields.io/badge/Node.js-339933?logo=node.js&logoColor=white)](https://nodejs.org)
-[![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
-[![Dart](https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white)](https://dart.dev)
-[![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
-[![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)](https://www.docker.com)
-[![Firebase](https://img.shields.io/badge/Firebase-FFCA28?logo=firebase&logoColor=black)](https://firebase.google.com)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org)
-[![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)](https://www.mysql.com)
-[![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white)](https://www.mongodb.com)
-[![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)](https://www.python.org)
+<details>
+<summary>Ver a decisão de engenharia</summary>
 
-## O que eu construo
+Uma só. O sistema descarta eventos de pagamento repetidos. A confirmação do provedor é obrigatória para liberar a compra. A venda fica registrada primeiro no terminal, e a sincronização com o painel pode esperar a conexão voltar.
 
-- **Aplicações mobile e embarcadas** em Flutter com arquitetura offline-first, MVVM e bridges nativas em Kotlin
-- **Frontends web** em React e TypeScript para painéis administrativos e gestão
-- **APIs e serviços** em Node.js: REST, WebSocket, webhooks com validação e idempotência
-- **Infraestrutura** com Docker, Firebase e bancos relacionais e NoSQL
+</details>
 
-## Projetos em destaque
+Integrei balança, impressora térmica, pagamentos e painel de gestão. O [repositório público do PeguePagON](https://github.com/xmateuschagas/peguepagon-showcase) mostra a arquitetura e o fluxo de venda. O código do produto é privado.
 
-| Projeto | O que é | Stack |
-|---|---|---|
-| [**PeguePagON**](https://github.com/xmateuschagas/peguepagon-showcase) | PDV autônomo offline-first em produção, com pagamento integrado, balança, impressão térmica e painel web | Flutter, Kotlin, Hive, Firestore, React |
-| [**Clima**](https://github.com/xmateuschagas/clima) | App de previsão do tempo com custom hooks, tipagem estrita e UI responsiva | React Native, Expo, TypeScript |
-| [**APINodeMongo**](https://github.com/xmateuschagas/APINodeMongo) | API REST com access e refresh token, validação de entrada e isolamento de dados por usuário | Node.js, Express, Zod, JWT, MongoDB |
-| [**FullStP1**](https://github.com/xmateuschagas/FullStP1) | Chat em tempo real com salas, WebSocket autenticado e persistência híbrida | Node.js, Socket.IO, MySQL, MongoDB |
-| [**TechMarica-Banco-de-Dados**](https://github.com/xmateuschagas/TechMarica-Banco-de-Dados) | Engenharia de dados em SQL: modelagem relacional com trigger, procedure, view e consultas analíticas | MySQL |
+### InboxON
 
-## Como eu trabalho
+**O desafio.** “O sistema caiu” e “Todos os caixas estão fora do ar” podem descrever a mesma urgência. Como saber se as duas mensagens vão para a fila certa?
 
-- Ciclos curtos: MVP, validação com o cliente e refinamento com dados reais de produção.
-- Confiabilidade primeiro: tolerância a falhas, testes nos pontos críticos e monitoramento.
-- Documentação que outra pessoa consegue seguir: README, variáveis de ambiente e deploy.
+<details>
+<summary>Ver o que o teste revelou</summary>
 
-## Contato
+Em um ensaio local com 30 mensagens fictícias, as duas frases completas sobre vendas paradas caíram em filas diferentes. “O sistema caiu e a loja não consegue vender” foi para a fila prioritária. “Todos os caixas estão fora do ar e ninguém consegue vender” foi para triagem. As regras da demonstração reconheceram 5 de 10 casos que eu esperava ver na fila prioritária. Foi um teste do modo de demonstração por regras. A próxima comparação usaria chamados anonimizados e rotulados pela equipe de suporte.
 
-Aberto a oportunidades em Engenharia de Software (full stack, mobile e backend).
-[LinkedIn](https://www.linkedin.com/in/mateusbchagas) · [mateuschagas@id.uff.br](mailto:mateuschagas@id.uff.br)
+</details>
+
+Na [demonstração do InboxON](https://github.com/xmateuschagas/InboxON), uma API em Python valida a mensagem. Quando habilitado, um modelo local sugere a classificação. O n8n aplica as regras de encaminhamento, e a mensagem segue para revisão manual se o modelo devolver uma classificação inválida. [Veja os testes do fluxo](https://github.com/xmateuschagas/InboxON/blob/main/tests/smoke_n8n.py).
+
+### Fala Aí
+
+**O desafio.** Quem recebe o relato se o morador desconhece o órgão que atende aquela rua?
+
+<details>
+<summary>Acompanhar o caminho do chamado</summary>
+
+O morador registra o problema e recebe um protocolo. O relato passa pela triagem e chega ao painel do gestor, que pode acompanhar o atendimento.
+
+</details>
+
+Desenvolvemos o [protótipo do Fala Aí](https://github.com/xmateuschagas/FalaAi) em equipe. [Veja um chamado do início ao fim em 54 segundos.](https://github.com/xmateuschagas/FalaAi/blob/main/apresentacao/fala-ai-demo.mp4)
+
+<details>
+<summary>Outros projetos e estudos</summary>
+
+- [APINodeMongo](https://github.com/xmateuschagas/APINodeMongo) · API com autenticação e isolamento de dados por usuário
+- [FullStP1](https://github.com/xmateuschagas/FullStP1) · Chat em tempo real com WebSocket
+- [TechMarica](https://github.com/xmateuschagas/TechMarica-Banco-de-Dados) · Modelagem e consultas em MySQL
+- [Clima](https://github.com/xmateuschagas/clima) · Aplicativo em React Native e TypeScript
+
+</details>
+
+## Como posso ajudar
+
+Desenvolvo APIs e automatizo rotinas de atendimento e operação. Trabalho com Python, TypeScript, Node.js, React, SQL, Docker e n8n.
+
+Estou disponível para projetos de integração e oportunidades em engenharia de software, inclusive presenciais na região do Rio de Janeiro.
+
+[LinkedIn](https://www.linkedin.com/in/mateusbchagas) · [E-mail](mailto:mateuschagas@id.uff.br)
